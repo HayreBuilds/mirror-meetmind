@@ -1,79 +1,69 @@
-# 🚀 MEETMIND
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/meetmind/pulls)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/HayreBuilds/meetmind/ci.yml?branch=main)](https://github.com/HayreBuilds/meetmind/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/meetmind/pulls)
-[![Star History](https://img.shields.io/github/stars/HayreBuilds/meetmind?style=social)](https://github.com/HayreBuilds/meetmind/stargazers)
+# MeetMind — AI Meeting Intelligence System
 
-**AI Meeting Assistant with Parakeet-ASR & Summarization.**
+> Every meeting transcribed, summarized, and made searchable. Ask what you decided 6 months ago.
 
-> **MEETMIND** is a high-performance full-stack application leveraging the latest NVIDIA NIM APIs to solve complex domain-specific challenges with state-of-the-art AI.
+MeetMind automatically processes meeting audio to extract transcripts, action items, decisions, and deadlines — then makes your entire meeting history semantically searchable.
 
----
+## Features
 
-## ✨ Key Features
+- **Record-Accuracy Transcription** — Parakeet-CTC-1.1B ASR
+- **Speaker Identification** — Active Speaker Detection labels every utterance
+- **Audio Enhancement** — Background Noise Removal + Studio Voice preprocessing
+- **Action Item Extraction** — Nemotron-Nano extracts tasks, owners, deadlines
+- **PII Protection** — GLiNER strips personal information before storage
+- **Semantic Search** — Ask "what did we decide about X?" across all meetings
+- **Multilingual** — RIVA translation for international teams
+- **Audio Summaries** — Magpie TTS sends post-meeting briefs to your phone
 
-- **🧠 Powered by NVIDIA NIM**: Seamless integration with specialized AI endpoints.
-- **⚛️ Modern Tech Stack**: Built with React, Express, and TypeScript.
-- **🛡️ Enterprise Ready**: Includes security middleware, PII detection, and rate limiting.
-- **⚡ Real-time Processing**: Streaming support for LLM responses and real-time data visualization.
-- **🎨 Premium UI**: Beautiful, responsive interface designed for power users.
+## Tech Stack
 
----
+- **Frontend**: React 18 + TypeScript + Tailwind CSS + Vite
+- **Backend**: Node.js + Express + TypeScript
+- **Database**: SQLite for meeting storage
+- **Audio**: Web Audio API for browser recording
+- **AI**: 10 NVIDIA NIM endpoints
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Configure Environment
-Create a `.env` file in the root directory:
-```env
-NVIDIA_API_KEY=nvapi-your-key-here
-PORT=3001
-```
-
-### 2. Install & Run
 ```bash
-# Install dependencies
-npm install
+git clone https://github.com/HayreBuilds/meetmind.git
+cd meetmind
+cp .env.example .env
 
-# Start development server
-npm run dev
+cd backend && npm install
+cd ../frontend && npm install
+
+cd backend && npm run dev
+cd ../frontend && npm run dev
 ```
 
----
+## API Endpoints
 
-## 🛠️ Tech Stack
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/meetings/upload` | Upload meeting audio file |
+| POST | `/api/meetings/transcribe` | Transcribe and process meeting |
+| GET | `/api/meetings` | List all meetings |
+| GET | `/api/meetings/:id` | Get meeting details |
+| POST | `/api/search` | Semantic search across meetings |
+| GET | `/api/meetings/:id/summary` | Get meeting summary |
+| GET | `/api/meetings/:id/actions` | Get action items |
 
-- **Frontend**: React 18, Tailwind CSS, Lucide Icons, Axios
-- **Backend**: Node.js, Express, TypeScript, Helmet, Morgan
-- **AI Models**: NVIDIA NIM (Nemotron, LLaMA-Vision, ESMFold, etc.)
+## NVIDIA Endpoints Used
 
----
+- `parakeet-ctc-1.1b-asr` — Primary transcription
+- `Background Noise Removal` — Audio preprocessing
+- `Studio Voice` — Microphone quality enhancement
+- `Active Speaker Detection` — Speaker labeling
+- `nemotron-3-nano-30b-a3b` — Action item + decision extraction
+- `gliner-pii` — PII scrubbing
+- `nv-embedqa-e5-v5` — Meeting transcript embeddings
+- `llama-3.1-nemotron-nano-8b-v1` — Meeting Q&A
+- `riva-translate-4b-instruct` — Multilingual summaries
+- `magpie-tts-zeroshot` — Audio brief generation
 
-## 🤝 Contributing
+## License
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) to get started.
-
----
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 💖 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=HayreBuilds/meetmind&type=Date)](https://star-history.com/#HayreBuilds/meetmind&Date)
-
----
-
-## 🛡️ Badge
-
-Add this to your own project's README to show you use **MEETMIND**:
-
-[![Powered by MEETMIND](https://img.shields.io/badge/Powered--by-MEETMIND-blue)](https://github.com/HayreBuilds/meetmind)
-
-```md
-[![Powered by MEETMIND](https://img.shields.io/badge/Powered--by-MEETMIND-blue)](https://github.com/HayreBuilds/meetmind)
-```
+MIT
